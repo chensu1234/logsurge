@@ -1,0 +1,36 @@
+# LogSurge default configuration
+# Place at: ~/.config/logsurge/logsurge.yaml
+
+# ─── Watch targets ───────────────────────────────────────────────────────────
+# One or more files to watch. Can be a single file or an array.
+watch:
+  file: /var/log/syslog
+  patterns: ./patterns.yaml
+
+# ─── Output ──────────────────────────────────────────────────────────────────
+# Display mode: terminal | json | csv
+mode: terminal
+
+# Output file (for json/csv modes). Omit or set to stdout to print to console.
+# output: /var/log/logsurge.json
+
+# ─── Display ─────────────────────────────────────────────────────────────────
+# Number of existing lines to tail on start
+lines: 50
+
+# Force color output even when stdout is not a TTY
+colors: false
+
+# Suppress the startup banner
+quiet: false
+
+# ─── Behavior ───────────────────────────────────────────────────────────────
+# Polling interval in milliseconds (lower = more responsive, more CPU)
+interval: 500
+
+# Verbose output (show debug messages, stats on exit)
+verbose: false
+
+# ─── Patterns ─────────────────────────────────────────────────────────────────
+# Path to patterns definition file (YAML)
+# patterns: ./patterns.yaml

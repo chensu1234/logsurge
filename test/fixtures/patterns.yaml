@@ -1,0 +1,25 @@
+patterns:
+  - name: Error
+    regex: '\berror\b'
+    severity: error
+    action: log
+
+  - name: Warning
+    regex: '\bwarn(ing)?\b'
+    severity: warning
+    action: log
+
+  - name: Critical
+    regex: '\bFATAL\b'
+    severity: critical
+    action: alert
+
+  - name: UnknownSeverity
+    regex: '\btest\b'
+    severity: invalid_severity
+    action: log
+
+  - name: UnknownAction
+    regex: '\btest\b'
+    severity: info
+    action: invalid_action

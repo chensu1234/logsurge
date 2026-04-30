@@ -1,0 +1,66 @@
+# LogSurge default patterns
+# Customize this file to match your log format and monitoring needs.
+#
+# Each pattern entry supports:
+#   name        - Human-readable label (required)
+#   regex       - JavaScript regular expression (required)
+#   severity    - critical | error | warning | info | debug  (default: info)
+#   action      - log | console | alert | file | command | webhook (default: log)
+#   command     - Shell command to execute when action=command
+#   webhook     - HTTP URL to POST to when action=webhook
+#   alertFile   - File path to append alerts to when action=file
+#   description - Optional description for documentation
+#
+patterns:
+  - name: Critical Error
+    regex: '\b(FATAL|CRITICAL)\b'
+    severity: critical
+    action: console
+    description: "Process is in an unrecoverable state"
+
+  - name: Error
+    regex: '\berror\b'
+    severity: error
+    action: alert
+    description: "General error condition"
+
+  - name: Exception
+    regex: '\bexception|Exception|EXCEPTION\b'
+    severity: error
+    action: alert
+
+  - name: Failed
+    regex: '\bfailed\b'
+    severity: error
+    action: log
+
+  - name: Warning
+    regex: '\bwarn(ing)?\b'
+    severity: warning
+    action: log
+
+  - name: Rate Limited
+    regex: '\b(rate.limit|ratelimit|429|too.many.requests)\b'
+    severity: warning
+    action: log
+
+  - name: Auth Failure
+    regex: '\b(auth.*fail|unauthorized|invalid.token|403)\b'
+    severity: warning
+    action: alert
+
+  - name: Timeout
+    regex: '\btimeout\b'
+    severity: warning
+    action: log
+
+  - name: Successful Request
+    regex: '\b(200|201|204)\b'
+    severity: info
+    action: log
+    description: "HTTP success status codes"
+
+  - name: Panic
+    regex: '\bpanic\b'
+    severity: critical
+    action: console
